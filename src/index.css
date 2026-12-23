@@ -1,0 +1,40 @@
+/* These three lines pull in Tailwind's engine. Tailwind reads our
+   classes (like "bg-base" or "flex") straight from our JSX files and
+   generates only the CSS we actually use. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth; /* clicking a nav link glides to the section instead of jumping */
+}
+
+body {
+  background-color: rgb(var(--base));
+  color: rgb(var(--ink));
+  font-family: "IBM Plex Sans", sans-serif;
+}
+
+/* Respect people who've asked their OS to reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:root { --base:12 14 16; --surface:21 24 28; --surface2:30 34 39; --ink:236 239 242; --muted:155 164 174; --accent:198 244 50; }
+:root.light { --base:250 247 240; --surface:255 253 248; --surface2:240 235 224; --ink:23 20 18; --muted:92 85 76; --accent:196 57 24; }
+body { transition: background-color .5s, color .5s; }
+.glass { background:rgb(var(--surface) / .85); backdrop-filter:blur(10px); border:1px solid rgb(var(--ink) / .14); border-radius:6px !important; }
+:focus-visible { outline:3px solid rgb(var(--accent)); outline-offset:3px; }
+section { scroll-margin-top:72px; }
+.accent-line {
+  background: rgb(var(--accent));
+}
